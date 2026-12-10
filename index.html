@@ -1352,6 +1352,14 @@
           top: calc(66px + env(safe-area-inset-top, 0px));
         }
       }
+      @media (max-width: 900px) {
+        .room #mode {
+          top: auto;
+          bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+          left: 14px;
+          right: auto;
+        }
+      }
       .rip {
         position: fixed;
         width: 20px;
@@ -1439,6 +1447,84 @@
           transform: translate(-20px, 20px);
           opacity: 0.1;
         }
+      }
+      .bw {
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid #ffffff40;
+        background: #000;
+        cursor: pointer;
+        box-shadow: 0 10px 26px #0006;
+      }
+      .bw svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        transition: transform 0.6s;
+      }
+      .bw:hover svg {
+        transform: scale(1.05);
+      }
+      .bw.big {
+        cursor: default;
+      }
+      .bw.big:hover svg {
+        transform: none;
+      }
+      .bb2 {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        padding: 6px 10px;
+        background: #1b1b1f;
+      }
+      .bb2 i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #ff5f57;
+      }
+      .bb2 i:nth-child(2) {
+        background: #febc2e;
+      }
+      .bb2 i:nth-child(3) {
+        background: #28c840;
+      }
+      .bb2 span {
+        flex: 1;
+        margin-left: 8px;
+        padding: 2px 10px;
+        border-radius: 99px;
+        background: #ffffff14;
+        font: 600 0.65rem Manrope;
+        color: #c9c9d1;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .stm {
+        animation: stm 2.4s infinite ease-out;
+        transform-box: fill-box;
+      }
+      .stm.s2 {
+        animation-delay: -1.2s;
+      }
+      @keyframes stm {
+        from {
+          transform: translateY(6px);
+          opacity: 0.7;
+        }
+        to {
+          transform: translateY(-12px);
+          opacity: 0;
+        }
+      }
+      .pc .btn {
+        font-size: 0.8rem;
+        padding: 10px 16px;
+      }
+      .pc.k:hover {
+        transform: translateY(-4px);
       }
     </style>
   </head>
@@ -2913,19 +2999,32 @@
         `<div class="card" style="animation-delay:${i * 0.12}s"><h3>${h}</h3><p>${p}</p>${e ? `<em>${e}</em>` : ""}</div>`;
       const PR = [
         [
-          "Himalayan Homestay Website",
-          "A guest-booking site for a mountain homestay: gallery, rooms, WhatsApp booking button.",
-          "Result: enquiries straight to phone, loads fast on weak hill networks.",
+          "Chai Sutta Bar – Manali Edition",
+          "Café · Concept website",
+          "A visually immersive website concept for Chai Sutta Bar, Manali, inspired by the mountain atmosphere, café culture and the warmth of a traditional chai experience.",
+          "https://saklaniaman.github.io/chaisuttabarmanali/",
+          "saklaniaman.github.io/chaisuttabarmanali",
+          "Chai in the cold, your hangout in the hills.",
+          [
+            "A warm, dark theme that feels like a chai evening in the hills",
+            "Built around the mountain setting of Mall Road, Manali",
+            "Live right now, open it and explore",
+          ],
+          `<svg viewBox="0 0 320 180"><defs><linearGradient id="cg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#171614"/><stop offset="1" stop-color="#3a2514"/></linearGradient><radialGradient id="cg2"><stop offset="0" stop-color="#ffb24a" stop-opacity=".85"/><stop offset="1" stop-color="#ffb24a" stop-opacity="0"/></radialGradient></defs><rect width="320" height="180" fill="url(#cg1)"/><circle cx="240" cy="48" r="60" fill="url(#cg2)"/><circle cx="240" cy="48" r="16" fill="#ffd9a0"/><path d="M0 130L50 80L82 112L130 58L190 120L236 86L320 140V180H0Z" fill="#3d2e22"/><path d="M130 58L113 84L126 78L136 94L146 78L154 84Z" fill="#e9dccb" opacity=".9"/><path d="M0 150Q80 128 160 146T320 140V180H0Z" fill="#120f0c"/><path d="M104 104H152L146 146Q144 154 136 154H120Q112 154 110 146Z" fill="#b5602f"/><rect x="100" y="100" width="56" height="7" rx="3" fill="#d27a42"/><path d="M120 94C112 84 128 74 120 62C115 56 122 52 120 48" class="stm" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/><path d="M136 94C144 84 128 74 136 62C141 56 134 52 136 48" class="stm s2" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/><text x="168" y="124" fill="#f6ead9" font-family="Fraunces,serif" font-weight="800" font-size="17">Chai Sutta Bar</text><text x="168" y="142" fill="#ffb24a" font-family="Manrope,sans-serif" font-weight="700" font-size="10" letter-spacing="2">MANALI</text></svg>`,
         ],
         [
-          "Trek Operator Landing Page",
-          "Itinerary cards, pricing, and a quick enquiry form for a trekking company.",
-          "Result: one clear path from visitor to enquiry.",
-        ],
-        [
-          "Café Menu &amp; Order App",
-          "A scan-and-order menu web app with Angular front end and Spring Boot API.",
-          "Result: faster orders, less manual work.",
+          "Iron Forge Fitness",
+          "Fitness · Gym website",
+          "A bold, dark-themed website for a gym with the promise “Build Your Stronger Self”, presenting strength, cardio and functional training, personal coaching and flexible memberships.",
+          "https://saklaniaman.github.io/iron_forge_fitness/",
+          "saklaniaman.github.io/iron_forge_fitness",
+          "Build Your Stronger Self.",
+          [
+            "High-contrast dark look that matches the energy of a gym",
+            "Clear sections for training styles, coaching and memberships",
+            "Live right now, open it and explore",
+          ],
+          `<svg viewBox="0 0 320 180"><defs><linearGradient id="ig1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a2e"/><stop offset="1" stop-color="#ffae3d"/></linearGradient></defs><rect width="320" height="180" fill="#111315"/><path d="M-20 180L120 -10L170 -10L30 180Z" fill="#ff5a2e" opacity=".14"/><path d="M200 180L330 0V60L260 180Z" fill="#ff5a2e" opacity=".12"/><g transform="translate(160 78)"><rect x="-58" y="-5" width="116" height="10" rx="4" fill="#5a5f66"/><rect x="-50" y="-26" width="12" height="52" rx="4" fill="url(#ig1)"/><rect x="-66" y="-18" width="12" height="36" rx="4" fill="#ff5a2e"/><rect x="38" y="-26" width="12" height="52" rx="4" fill="url(#ig1)"/><rect x="54" y="-18" width="12" height="36" rx="4" fill="#ff5a2e"/></g><text x="160" y="136" text-anchor="middle" fill="#fff" font-family="Fraunces,serif" font-weight="800" font-size="19" letter-spacing="1">IRON FORGE</text><text x="160" y="154" text-anchor="middle" fill="#ff9a5c" font-family="Manrope,sans-serif" font-weight="700" font-size="9" letter-spacing="3">BUILD YOUR STRONGER SELF</text></svg>`,
         ],
       ];
       const P = {
@@ -2965,7 +3064,7 @@
               "",
             )}</div></div><div class="ts" style="display:none"><p>Pick a look and watch a sample website change instantly.</p><div style="display:flex;gap:10px;margin:10px 0"><button class="sw" onclick="ps(0)" style="background:#2e8b57"></button><button class="sw" onclick="ps(1)" style="background:#d9531e"></button><button class="sw" onclick="ps(2)" style="background:#1f7fc4"></button><button class="sw" onclick="ps(3)" style="background:#12161c"></button></div><div id="pv"><div class="nv"><b>Your Brand</b><div><i></i><i></i><i></i></div></div><h4>Welcome to your website</h4><u></u><u style="width:60%"></u><span>Get started</span><p id="psn" style="font-size:.7rem;margin-top:10px;opacity:.6;color:var(--t)"></p></div><button class="btn" style="margin-top:12px" onclick="pw()">I like this style →</button></div>`,
         projects: () =>
-          `<h2>Demo builds</h2><p>Sample projects showing how I work. Tap one to see the story.</p><div class="grid">${PR.map((s, i) => `<div class="card k" onclick="proj(${i})" style="animation-delay:${i * 0.12}s"><h3>${s[0]}</h3><em>Tap to open →</em></div>`).join("")}</div>`,
+          `<h2>My projects</h2><p>Real websites I’ve built. Open them live, or tap a card for the story.</p><div class="grid pj">${PR.map((s, i) => `<div class="card k pc" style="animation-delay:${i * 0.15}s"><div class="bw" onclick="proj(${i})"><div class="bb2"><i></i><i></i><i></i><span>${s[4]}</span></div>${s[7]}</div><h3 style="margin-top:12px">${s[0]}</h3><em>${s[1]}</em><p style="font-size:.88rem">${s[2].split(".")[0]}.</p><div class="lnk"><a class="btn" target="_blank" rel="noopener" href="${s[3]}">Visit live site ↗</a><button class="btn g" onclick="proj(${i})">Details</button></div></div>`).join("")}</div>`,
         process: () =>
           `<h2>How we work</h2><p>Clear, transparent and flexible. You always know what’s happening.</p><ul class="ck">${["<b>Discovery chat:</b> you share your idea and goals, in English or Hindi", "<b>Plan and design preview:</b> you see it before I build it", "<b>Build with regular updates:</b> transparent progress, no surprises", "<b>Review and refine:</b> flexible to your feedback and schedule", "<b>Test on phone and desktop</b> for smooth, bug-free interaction", "<b>Launch, handover and support</b>"].map((s, i) => `<li style="animation-delay:${i * 0.35}s">${s}</li>`).join("")}</ul>`,
         skills: () =>
@@ -3124,7 +3223,7 @@
       function proj(i) {
         const s = PR[i];
         $("#pc").innerHTML =
-          `<div class="rfm"><h2>${s[0]}</h2><p>${s[1]}</p><p style="color:var(--mint);font-weight:700">${s[2]}</p><p style="font-size:.8rem">Demo project</p><button class="btn g" onclick="enter('projects')">← Back</button></div>`;
+          `<div class="rfm"><h2>${s[0]}</h2><em style="color:var(--gold);font-weight:800;font-size:.85rem">${s[1]}</em><div class="bw big" style="margin:14px 0"><div class="bb2"><i></i><i></i><i></i><span>${s[4]}</span></div>${s[7]}</div><p>${s[2]}</p><p style="font-style:italic;color:var(--gold)">“${s[5]}”</p><ul class="ck">${s[6].map((h, j) => `<li style="animation-delay:${j * 0.3}s">${h}</li>`).join("")}</ul><div class="lnk"><a class="btn" target="_blank" rel="noopener" href="${s[3]}">Visit live site ↗</a><button class="btn g" onclick="enter('projects')">← All projects</button></div></div>`;
       }
       function send() {
         const t = `Hi Aman, I’m ${$("#fn").value || "a client"}. I need: ${$("#ft").value}. ${$("#fm").value}`;
@@ -3139,6 +3238,7 @@
         if ($("#pv")) ps(0);
         tr();
         $("#in").classList.add("on");
+        document.body.classList.add("room");
         $("#pn").scrollTop = 0;
         document.body.classList.add("lock");
         document
@@ -3166,6 +3266,7 @@
       }
       const out = () => {
         $("#in").classList.remove("on");
+        document.body.classList.remove("room");
         document.body.classList.remove("lock");
       };
       $("#x").onclick = out;
